@@ -10,12 +10,6 @@ import { UserLists } from "./-components/user-lists";
 
 export const Route = createFileRoute("/_authenticated/@{$username}/lists/")({
   component: RouteComponent,
-  loader: ({ context }) => {
-    context.queryClient.prefetchInfiniteQuery(
-      listsQueryOptions({ createdBy: context.userId }),
-    );
-  },
-  // eslint-disable-next-line perfectionist/sort-objects
   head: ({ params }) => ({
     meta: [
       { title: "Lists • Grepedia" },
@@ -25,28 +19,31 @@ export const Route = createFileRoute("/_authenticated/@{$username}/lists/")({
       },
     ],
   }),
+  loader: ({ context }) => {
+    context.queryClient.prefetchInfiniteQuery(
+      listsQueryOptions({ createdBy: context.userId }),
+    );
+  },
 });
 
 function RouteComponent() {
   return (
-    <main className="flex p-4 sm:px-8 md:px-0 md:py-6">
-      <QueryErrorResetBoundary>
-        {({ reset }) => (
-          <ErrorBoundary
-            FallbackComponent={({ resetErrorBoundary }) => (
-              <ErrorFallback
-                description="Something unexpected happened, so we couldn't load your lists. Click the button below to try again."
-                onRetry={resetErrorBoundary}
-              />
-            )}
-            onReset={reset}
-          >
-            <Suspense>
-              <UserLists />
-            </Suspense>
-          </ErrorBoundary>
-        )}
-      </QueryErrorResetBoundary>
-    </main>
+    <QueryErrorResetBoundary>
+      {({ reset }) => (
+        <ErrorBoundary
+          FallbackComponent={({ resetErrorBoundary }) => (
+            <ErrorFallback
+              description="Something unexpected happened, so we couldn't load your lists. Click the button below to try again."
+              onRetry={resetErrorBoundary}
+            />
+          )}
+          onReset={reset}
+        >
+          <Suspense>
+            <UserLists />
+          </Suspense>
+        </ErrorBoundary>
+      )}
+    </QueryErrorResetBoundary>
   );
 }

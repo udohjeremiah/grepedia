@@ -1,6 +1,5 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 
-import { AppLayout } from "@/components/app-layout";
 import { getSession } from "@/utils/get-session";
 
 export const Route = createFileRoute("/_authenticated")({
@@ -15,9 +14,5 @@ export const Route = createFileRoute("/_authenticated")({
 });
 
 function LayoutComponent() {
-  return (
-    <AppLayout>
-      <Outlet />
-    </AppLayout>
-  );
+  return <Outlet />;
 }

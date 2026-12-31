@@ -87,13 +87,9 @@
       "types": "./dist/schemas/tools/add-tool.d.ts",
       "default": "./dist/schemas/tools/add-tool.js"
     },
-    "./schemas/tools/directory/get-tools-directory": {
-      "types": "./dist/schemas/tools/directory/get-tools-directory.d.ts",
-      "default": "./dist/schemas/tools/directory/get-tools-directory.js"
-    },
-    "./schemas/tools/directory/get-tools-directory-categories": {
-      "types": "./dist/schemas/tools/directory/get-tools-directory-categories.d.ts",
-      "default": "./dist/schemas/tools/directory/get-tools-directory-categories.js"
+    "./schemas/tools/directory/get-tools-directory-overview": {
+      "types": "./dist/schemas/tools/directory/get-tools-directory-overview.d.ts",
+      "default": "./dist/schemas/tools/directory/get-tools-directory-overview.js"
     },
     "./schemas/tools/generate-tool": {
       "types": "./dist/schemas/tools/generate-tool.d.ts",

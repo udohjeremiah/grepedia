@@ -164,7 +164,7 @@ export function UserTools() {
               </p>
             </div>
             <Button asChild size="sm" variant="outline">
-              <Link to="/tools/directory">View All Tools</Link>
+              <Link to="/">View All Tools</Link>
             </Button>
           </div>
         </div>

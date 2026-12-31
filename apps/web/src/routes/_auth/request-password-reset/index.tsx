@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { PageHeader } from "@/components/page-header";
+
 import { RequestPasswordResetForm } from "./-components/request-password-reset-form";
 
 export const Route = createFileRoute("/_auth/request-password-reset/")({
@@ -18,8 +20,14 @@ export const Route = createFileRoute("/_auth/request-password-reset/")({
 
 function RouteComponent() {
   return (
-    <main className="w-full max-w-sm">
-      <RequestPasswordResetForm />
-    </main>
+    <>
+      <PageHeader
+        description="Request a password reset link to regain access to your Grepedia account."
+        title="Reset Password"
+      />
+      <main className="w-full max-w-sm">
+        <RequestPasswordResetForm />
+      </main>
+    </>
   );
 }

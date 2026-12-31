@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Suspense } from "react";
 
+import { PageHeader } from "@/components/page-header";
+
 import { EditList } from "./-components/edit-list";
 
 export const Route = createFileRoute("/lists/$slug/edit/")({
@@ -9,8 +11,11 @@ export const Route = createFileRoute("/lists/$slug/edit/")({
 
 function RouteComponent() {
   return (
-    <Suspense>
-      <EditList />
-    </Suspense>
+    <>
+      <PageHeader title="Edit List" />
+      <Suspense>
+        <EditList />
+      </Suspense>
+    </>
   );
 }

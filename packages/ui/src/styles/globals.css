@@ -11,6 +11,10 @@
 @custom-variant dark (&:is([data-theme="dark"] *));
 
 :root {
+  --speed: 250ms;
+  --curve: cubic-bezier(0, 0.55, 0.45, 1);
+  --padding-x: 1.618em;
+  --padding-y: 1.618em;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
