@@ -1,6 +1,7 @@
 {
   "extends": "@workspace/typescript-config/tanstack-start.json",
   "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "paths": {
       "@/*": ["./src/*"],
       "@workspace/shared/*": ["../../packages/shared/dist/*"],

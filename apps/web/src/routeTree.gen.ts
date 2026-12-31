@@ -15,7 +15,6 @@ import { Route as ListsRouteRouteImport } from './routes/lists/route'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteRouteImport } from './routes/_auth/route'
 import { Route as TermsOfServiceIndexRouteImport } from './routes/terms-of-service/index'
-import { Route as SearchIndexRouteImport } from './routes/search/index'
 import { Route as PrivacyPolicyIndexRouteImport } from './routes/privacy-policy/index'
 import { Route as ListsIndexRouteImport } from './routes/lists/index'
 import { Route as LeaderboardIndexRouteImport } from './routes/leaderboard/index'
@@ -23,7 +22,6 @@ import { Route as RootIndexRouteImport } from './routes/_root/index'
 import { Route as ToolsAtChar123slugChar125RouteRouteImport } from './routes/tools/@{$slug}/route'
 import { Route as ListsSlugRouteRouteImport } from './routes/lists/$slug/route'
 import { Route as AuthenticatedAtChar123usernameChar125RouteRouteImport } from './routes/_authenticated/@{$username}/route'
-import { Route as ToolsDirectoryIndexRouteImport } from './routes/tools/directory/index'
 import { Route as ToolsAtChar123slugChar125IndexRouteImport } from './routes/tools/@{$slug}/index'
 import { Route as ListsNewIndexRouteImport } from './routes/lists/new/index'
 import { Route as ListsSlugIndexRouteImport } from './routes/lists/$slug/index'
@@ -69,11 +67,6 @@ const TermsOfServiceIndexRoute = TermsOfServiceIndexRouteImport.update({
   path: '/terms-of-service/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SearchIndexRoute = SearchIndexRouteImport.update({
-  id: '/search/',
-  path: '/search/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PrivacyPolicyIndexRoute = PrivacyPolicyIndexRouteImport.update({
   id: '/privacy-policy/',
   path: '/privacy-policy/',
@@ -111,11 +104,6 @@ const AuthenticatedAtChar123usernameChar125RouteRoute =
     path: '/@{$username}',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const ToolsDirectoryIndexRoute = ToolsDirectoryIndexRouteImport.update({
-  id: '/directory/',
-  path: '/directory/',
-  getParentRoute: () => ToolsRouteRoute,
-} as any)
 const ToolsAtChar123slugChar125IndexRoute =
   ToolsAtChar123slugChar125IndexRouteImport.update({
     id: '/',
@@ -218,7 +206,6 @@ export interface FileRoutesByFullPath {
   '/leaderboard/': typeof LeaderboardIndexRoute
   '/lists/': typeof ListsIndexRoute
   '/privacy-policy/': typeof PrivacyPolicyIndexRoute
-  '/search/': typeof SearchIndexRoute
   '/terms-of-service/': typeof TermsOfServiceIndexRoute
   '/request-password-reset/': typeof AuthRequestPasswordResetIndexRoute
   '/reset-password/': typeof AuthResetPasswordIndexRoute
@@ -228,7 +215,6 @@ export interface FileRoutesByFullPath {
   '/lists/$slug/': typeof ListsSlugIndexRoute
   '/lists/new/': typeof ListsNewIndexRoute
   '/tools/@{$slug}/': typeof ToolsAtChar123slugChar125IndexRoute
-  '/tools/directory/': typeof ToolsDirectoryIndexRoute
   '/@{$username}/bookmarks/': typeof AuthenticatedAtChar123usernameChar125BookmarksIndexRoute
   '/@{$username}/lists/': typeof AuthenticatedAtChar123usernameChar125ListsIndexRoute
   '/@{$username}/moderation/': typeof AuthenticatedAtChar123usernameChar125ModerationIndexRoute
@@ -245,7 +231,6 @@ export interface FileRoutesByTo {
   '/leaderboard': typeof LeaderboardIndexRoute
   '/lists': typeof ListsIndexRoute
   '/privacy-policy': typeof PrivacyPolicyIndexRoute
-  '/search': typeof SearchIndexRoute
   '/terms-of-service': typeof TermsOfServiceIndexRoute
   '/request-password-reset': typeof AuthRequestPasswordResetIndexRoute
   '/reset-password': typeof AuthResetPasswordIndexRoute
@@ -255,7 +240,6 @@ export interface FileRoutesByTo {
   '/lists/$slug': typeof ListsSlugIndexRoute
   '/lists/new': typeof ListsNewIndexRoute
   '/tools/@{$slug}': typeof ToolsAtChar123slugChar125IndexRoute
-  '/tools/directory': typeof ToolsDirectoryIndexRoute
   '/@{$username}/bookmarks': typeof AuthenticatedAtChar123usernameChar125BookmarksIndexRoute
   '/@{$username}/lists': typeof AuthenticatedAtChar123usernameChar125ListsIndexRoute
   '/@{$username}/moderation': typeof AuthenticatedAtChar123usernameChar125ModerationIndexRoute
@@ -279,7 +263,6 @@ export interface FileRoutesById {
   '/leaderboard/': typeof LeaderboardIndexRoute
   '/lists/': typeof ListsIndexRoute
   '/privacy-policy/': typeof PrivacyPolicyIndexRoute
-  '/search/': typeof SearchIndexRoute
   '/terms-of-service/': typeof TermsOfServiceIndexRoute
   '/_auth/request-password-reset/': typeof AuthRequestPasswordResetIndexRoute
   '/_auth/reset-password/': typeof AuthResetPasswordIndexRoute
@@ -289,7 +272,6 @@ export interface FileRoutesById {
   '/lists/$slug/': typeof ListsSlugIndexRoute
   '/lists/new/': typeof ListsNewIndexRoute
   '/tools/@{$slug}/': typeof ToolsAtChar123slugChar125IndexRoute
-  '/tools/directory/': typeof ToolsDirectoryIndexRoute
   '/_authenticated/@{$username}/bookmarks/': typeof AuthenticatedAtChar123usernameChar125BookmarksIndexRoute
   '/_authenticated/@{$username}/lists/': typeof AuthenticatedAtChar123usernameChar125ListsIndexRoute
   '/_authenticated/@{$username}/moderation/': typeof AuthenticatedAtChar123usernameChar125ModerationIndexRoute
@@ -312,7 +294,6 @@ export interface FileRouteTypes {
     | '/leaderboard/'
     | '/lists/'
     | '/privacy-policy/'
-    | '/search/'
     | '/terms-of-service/'
     | '/request-password-reset/'
     | '/reset-password/'
@@ -322,7 +303,6 @@ export interface FileRouteTypes {
     | '/lists/$slug/'
     | '/lists/new/'
     | '/tools/@{$slug}/'
-    | '/tools/directory/'
     | '/@{$username}/bookmarks/'
     | '/@{$username}/lists/'
     | '/@{$username}/moderation/'
@@ -339,7 +319,6 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/lists'
     | '/privacy-policy'
-    | '/search'
     | '/terms-of-service'
     | '/request-password-reset'
     | '/reset-password'
@@ -349,7 +328,6 @@ export interface FileRouteTypes {
     | '/lists/$slug'
     | '/lists/new'
     | '/tools/@{$slug}'
-    | '/tools/directory'
     | '/@{$username}/bookmarks'
     | '/@{$username}/lists'
     | '/@{$username}/moderation'
@@ -372,7 +350,6 @@ export interface FileRouteTypes {
     | '/leaderboard/'
     | '/lists/'
     | '/privacy-policy/'
-    | '/search/'
     | '/terms-of-service/'
     | '/_auth/request-password-reset/'
     | '/_auth/reset-password/'
@@ -382,7 +359,6 @@ export interface FileRouteTypes {
     | '/lists/$slug/'
     | '/lists/new/'
     | '/tools/@{$slug}/'
-    | '/tools/directory/'
     | '/_authenticated/@{$username}/bookmarks/'
     | '/_authenticated/@{$username}/lists/'
     | '/_authenticated/@{$username}/moderation/'
@@ -402,7 +378,6 @@ export interface RootRouteChildren {
   RootIndexRoute: typeof RootIndexRoute
   LeaderboardIndexRoute: typeof LeaderboardIndexRoute
   PrivacyPolicyIndexRoute: typeof PrivacyPolicyIndexRoute
-  SearchIndexRoute: typeof SearchIndexRoute
   TermsOfServiceIndexRoute: typeof TermsOfServiceIndexRoute
 }
 
@@ -448,13 +423,6 @@ declare module '@tanstack/react-router' {
       path: '/terms-of-service'
       fullPath: '/terms-of-service/'
       preLoaderRoute: typeof TermsOfServiceIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/search/': {
-      id: '/search/'
-      path: '/search'
-      fullPath: '/search/'
-      preLoaderRoute: typeof SearchIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy/': {
@@ -505,13 +473,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/@{$username}'
       preLoaderRoute: typeof AuthenticatedAtChar123usernameChar125RouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/tools/directory/': {
-      id: '/tools/directory/'
-      path: '/directory'
-      fullPath: '/tools/directory/'
-      preLoaderRoute: typeof ToolsDirectoryIndexRouteImport
-      parentRoute: typeof ToolsRouteRoute
     }
     '/tools/@{$slug}/': {
       id: '/tools/@{$slug}/'
@@ -740,13 +701,11 @@ const ToolsAtChar123slugChar125RouteRouteWithChildren =
 
 interface ToolsRouteRouteChildren {
   ToolsAtChar123slugChar125RouteRoute: typeof ToolsAtChar123slugChar125RouteRouteWithChildren
-  ToolsDirectoryIndexRoute: typeof ToolsDirectoryIndexRoute
 }
 
 const ToolsRouteRouteChildren: ToolsRouteRouteChildren = {
   ToolsAtChar123slugChar125RouteRoute:
     ToolsAtChar123slugChar125RouteRouteWithChildren,
-  ToolsDirectoryIndexRoute: ToolsDirectoryIndexRoute,
 }
 
 const ToolsRouteRouteWithChildren = ToolsRouteRoute._addFileChildren(
@@ -762,7 +721,6 @@ const rootRouteChildren: RootRouteChildren = {
   RootIndexRoute: RootIndexRoute,
   LeaderboardIndexRoute: LeaderboardIndexRoute,
   PrivacyPolicyIndexRoute: PrivacyPolicyIndexRoute,
-  SearchIndexRoute: SearchIndexRoute,
   TermsOfServiceIndexRoute: TermsOfServiceIndexRoute,
 }
 export const routeTree = rootRouteImport

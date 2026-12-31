@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { PageHeader } from "@/components/page-header";
+
 import { SignUpForm } from "./-components/sign-up-form";
 
 export const Route = createFileRoute("/_auth/signup/")({
@@ -18,8 +20,14 @@ export const Route = createFileRoute("/_auth/signup/")({
 
 function RouteComponent() {
   return (
-    <main className="w-full max-w-sm">
-      <SignUpForm />
-    </main>
+    <>
+      <PageHeader
+        description="Create your Grepedia account to contribute tools, share feedback, and build your public profile."
+        title="Create Account"
+      />
+      <main className="w-full max-w-sm">
+        <SignUpForm />
+      </main>
+    </>
   );
 }

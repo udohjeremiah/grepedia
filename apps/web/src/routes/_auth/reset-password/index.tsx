@@ -1,6 +1,8 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { z } from "zod";
 
+import { PageHeader } from "@/components/page-header";
+
 import { ResetPasswordForm } from "./-components/reset-password-form";
 
 export const Route = createFileRoute("/_auth/reset-password/")({
@@ -29,8 +31,14 @@ function RouteComponent() {
   if (!token) return;
 
   return (
-    <main className="w-full max-w-sm">
-      <ResetPasswordForm token={token} />
-    </main>
+    <>
+      <PageHeader
+        description="Set a new password for your Grepedia account."
+        title="Set New Password"
+      />
+      <main className="w-full max-w-sm">
+        <ResetPasswordForm token={token} />
+      </main>
+    </>
   );
 }

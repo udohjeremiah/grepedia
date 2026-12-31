@@ -25,7 +25,7 @@ export function UserProfile() {
 
   return (
     <Link params={{ username: user.username }} to="/@{$username}">
-      <Avatar>
+      <Avatar size="sm">
         <AvatarImage alt={user.name} src={getAvatar(user.username)} />
         <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
       </Avatar>

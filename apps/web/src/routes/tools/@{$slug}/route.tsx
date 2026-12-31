@@ -60,16 +60,14 @@ function LayoutComponent() {
   useFavicon(tool.officialUrl);
 
   return (
-    <main className="flex flex-1 p-4 sm:px-8 md:px-16">
-      <div className="flex flex-1 flex-col gap-8">
-        <ToolHeader />
-        <div className="grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_25%] lg:grid-rows-none lg:gap-8">
-          <div className="lg:order-2">
-            <ToolSidebar />
-          </div>
-          <div className="flex min-w-0 flex-1 flex-col gap-6">
-            <Outlet />
-          </div>
+    <main className="flex flex-1 flex-col gap-8">
+      <ToolHeader />
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,40%)] lg:gap-8">
+        <div className="flex min-w-0 flex-1 flex-col gap-6">
+          <Outlet />
+        </div>
+        <div className="min-w-0">
+          <ToolSidebar />
         </div>
       </div>
     </main>

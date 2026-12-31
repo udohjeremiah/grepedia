@@ -26,9 +26,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           "/leaderboard",
           "/lists",
           "/privacy-policy",
-          "/search",
           "/terms-of-service",
-          "/tools/directory",
         ];
 
         const tools: Array<{ slug: string }> = [];

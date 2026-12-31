@@ -1,5 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
+import { PageHeader } from "@/components/page-header";
 import { getSession } from "@/utils/get-session";
 
 import { SaveListForm } from "../-components/save-list-form";
@@ -25,15 +26,10 @@ function RouteComponent() {
   return (
     <main className="flex flex-1 p-4 sm:px-8 md:px-16">
       <div className="flex size-full flex-col gap-6">
-        <div className="flex flex-col gap-1">
-          <h2 className="text-2xl font-bold tracking-tight">
-            Create curated list
-          </h2>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            Drafts are private. Published lists are public and locked from
-            edits.
-          </p>
-        </div>
+        <PageHeader
+          description="Drafts are private. Published lists are public and locked from edits."
+          title="Create curated list"
+        />
         <SaveListForm />
       </div>
     </main>

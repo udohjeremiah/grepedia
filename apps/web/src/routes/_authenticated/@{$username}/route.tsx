@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router";
 import {
   BookmarkIcon,
   ListChecksIcon,
@@ -9,6 +9,7 @@ import {
   WrenchIcon,
 } from "lucide-react";
 
+import { PageHeader } from "@/components/page-header";
 import { getSession } from "@/utils/get-session";
 
 import { NavItem } from "./-components/nav-item";
@@ -61,6 +62,34 @@ const moderationNavItem = {
 
 export type Nav = (typeof baseNavItems)[number] | typeof moderationNavItem;
 
+const pageMeta: Record<string, { description: string; title: string }> = {
+  bookmarks: {
+    description: "View your bookmarked tools.",
+    title: "Bookmarks",
+  },
+  lists: {
+    description: "Manage curated lists created by you.",
+    title: "Lists",
+  },
+  moderation: {
+    description:
+      "Manage role progression, moderation queue, and flagged activity on Grepedia.",
+    title: "Moderation",
+  },
+  security: {
+    description: "Manage password, email, and account security settings.",
+    title: "Security",
+  },
+  sessions: {
+    description: "Devices currently signed into your account.",
+    title: "Active Sessions",
+  },
+  tools: {
+    description: "Browse tools associated with your account.",
+    title: "Tools",
+  },
+};
+
 export const Route = createFileRoute("/_authenticated/@{$username}")({
   component: LayoutComponent,
   loader: async () => {
@@ -84,27 +113,34 @@ export const Route = createFileRoute("/_authenticated/@{$username}")({
 
 function LayoutComponent() {
   const { canModerate } = Route.useLoaderData();
+  const pathname = useLocation({ select: (l) => l.pathname });
 
   const navItems = canModerate
     ? [...baseNavItems, moderationNavItem]
     : baseNavItems;
 
+  const segments = pathname.split("/").filter(Boolean);
+  const segment = segments.at(-1) ?? "";
+  const meta = pageMeta[segment] ?? {
+    description: "View your profile and contribution summary.",
+    title: "Profile",
+  };
+
   return (
-    <div className="flex flex-1">
-      <div className="grid flex-1 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] md:grid-cols-[25%_minmax(0,1fr)] md:grid-rows-none md:gap-6 md:px-16 lg:gap-8 lg:px-32">
-        <nav>
-          <ul className="no-scrollbar flex gap-1 overflow-x-auto border-b p-2 sm:px-6 md:flex-col md:border-none md:px-0 md:py-6">
-            {navItems.map((item) => {
-              return (
-                <li key={item.value}>
-                  <NavItem {...item} />
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-        <Outlet />
-      </div>
+    <div className="flex flex-1 flex-col gap-(--padding-y)">
+      <PageHeader description={meta.description} title={meta.title} />
+      <nav>
+        <ul className="no-scrollbar flex gap-1 overflow-x-auto border-b pb-2">
+          {navItems.map((item) => {
+            return (
+              <li key={item.value}>
+                <NavItem {...item} />
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+      <Outlet />
     </div>
   );
 }

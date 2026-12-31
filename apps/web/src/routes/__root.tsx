@@ -11,10 +11,12 @@ import {
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { TooltipProvider } from "@workspace/ui/components/tooltip";
+import { useState } from "react";
 
 import { DefaultError } from "@/components/default-error";
 import { DefaultNotFound } from "@/components/default-not-found";
 import { GlobalBanner } from "@/components/global-banner";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import { ThemeProvider } from "@/providers/theme-provider";
 import appCss from "@/styles/globals.css?url";
 import { getTheme } from "@/utils/get-theme";
@@ -51,6 +53,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 
 function RootDocument({ children }: { children: ReactNode }) {
   const theme = getTheme();
+  const [currentYear] = useState(() => new Date().getFullYear());
 
   return (
     <html data-theme={theme} lang="en" suppressHydrationWarning={true}>
@@ -62,7 +65,23 @@ function RootDocument({ children }: { children: ReactNode }) {
           <ThemeProvider>
             <TooltipProvider>
               <GlobalBanner />
-              {children}
+              <div className="mx-auto flex min-h-svh max-w-[60rem] flex-col gap-(--padding-y) px-(--padding-x) py-(--padding-y)">
+                {children}
+                <footer className="flex flex-wrap items-center justify-between text-xs text-muted-foreground">
+                  <div>
+                    &copy; {currentYear} Created by{" "}
+                    <a
+                      className="transition-colors hover:text-foreground"
+                      href="https://udohjeremiah.com"
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      Udoh Jeremiah
+                    </a>
+                  </div>
+                  <ThemeSwitcher />
+                </footer>
+              </div>
             </TooltipProvider>
           </ThemeProvider>
         </AuthQueryProvider>

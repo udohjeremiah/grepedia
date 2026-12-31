@@ -20,7 +20,9 @@ import {
 } from "lucide-react";
 import { useEffect, useRef } from "react";
 
+import { GitHubLink } from "@/components/github-link";
 import { MarkdownPreview } from "@/components/markdown";
+import { UserProfile } from "@/components/user-profile";
 import { categoryVariants } from "@/constants/category";
 import { env } from "@/env";
 import { auth } from "@/hooks/auth";
@@ -90,72 +92,78 @@ export function List() {
 
   return (
     <article className="mx-auto flex max-w-6xl flex-1 flex-col gap-6">
-      <header className="space-y-5">
-        <div className="flex flex-wrap items-center gap-2">
-          {list.isOfficial ? (
-            <Badge variant="info">
-              <SparklesIcon className="size-3" />
-              Featured
-            </Badge>
-          ) : (
-            <Badge
-              variant={list.status === "published" ? "success" : "secondary"}
-            >
-              {list.status}
-            </Badge>
-          )}
-          <span className="text-xs text-muted-foreground">
-            {tools.length} {tools.length === 1 ? "tool" : "tools"}
-          </span>
-        </div>
-        <div className="space-y-3">
-          <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">
-            {list.title}
-          </h2>
-          <MarkdownPreview
-            className="text-base text-muted-foreground md:text-lg"
-            value={list.description}
-          />
-        </div>
-        {!list.isOfficial && (
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-              <span>
-                {statusInfo.label}{" "}
-                {format(new Date(statusInfo.date), "MMM d, yyyy")}
-              </span>
-              <span className="flex items-center gap-1">
-                <EyeIcon className="size-4" />
-                {list.stats.views}
-              </span>
-            </div>
-            {isOwner && (
-              <div className="flex flex-wrap items-center gap-2">
-                {list.status === "draft" ? (
-                  <>
-                    <Button asChild variant="outline">
-                      <Link params={{ slug }} to="/lists/$slug/edit">
-                        <PencilIcon />
-                        Edit Draft
-                      </Link>
-                    </Button>
-                    <DeleteListDialog />
-                  </>
-                ) : (
-                  <>
-                    <ArchiveListDialog
-                      isArchived={list.status === "archived"}
-                    />
-                    <Button onClick={handleShare} variant="outline">
-                      <Share2Icon />
-                      Share
-                    </Button>
-                  </>
-                )}
-              </div>
+      <header className="flex items-start justify-between gap-4">
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center gap-2">
+            {list.isOfficial ? (
+              <Badge variant="info">
+                <SparklesIcon className="size-3" />
+                Featured
+              </Badge>
+            ) : (
+              <Badge
+                variant={list.status === "published" ? "success" : "secondary"}
+              >
+                {list.status}
+              </Badge>
             )}
+            <span className="text-xs text-muted-foreground">
+              {tools.length} {tools.length === 1 ? "tool" : "tools"}
+            </span>
           </div>
-        )}
+          <hgroup className="space-y-3">
+            <h1 className="text-3xl font-semibold tracking-tight md:text-5xl">
+              {list.title}
+            </h1>
+            <MarkdownPreview
+              className="text-base text-muted-foreground md:text-lg"
+              value={list.description}
+            />
+          </hgroup>
+          {!list.isOfficial && (
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+                <span>
+                  {statusInfo.label}{" "}
+                  {format(new Date(statusInfo.date), "MMM d, yyyy")}
+                </span>
+                <span className="flex items-center gap-1">
+                  <EyeIcon className="size-4" />
+                  {list.stats.views}
+                </span>
+              </div>
+              {isOwner && (
+                <div className="flex flex-wrap items-center gap-2">
+                  {list.status === "draft" ? (
+                    <>
+                      <Button asChild variant="outline">
+                        <Link params={{ slug }} to="/lists/$slug/edit">
+                          <PencilIcon />
+                          Edit Draft
+                        </Link>
+                      </Button>
+                      <DeleteListDialog />
+                    </>
+                  ) : (
+                    <>
+                      <ArchiveListDialog
+                        isArchived={list.status === "archived"}
+                      />
+                      <Button onClick={handleShare} variant="outline">
+                        <Share2Icon />
+                        Share
+                      </Button>
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+        <div className="flex shrink-0 items-center gap-3">
+          <UserProfile />
+          <GitHubLink />
+        </div>
       </header>
       <Separator />
       {!list.isOfficial && (

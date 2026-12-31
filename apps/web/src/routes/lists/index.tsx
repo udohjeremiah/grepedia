@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 
 import { ErrorFallback } from "@/components/error-fallback";
+import { PageHeader } from "@/components/page-header";
 
 import { Lists } from "./-components/lists";
 import { listsQueryOptions } from "./-queries/lists";
@@ -31,21 +32,17 @@ function RouteComponent() {
   return (
     <main className="mx-auto flex max-w-6xl flex-1 p-4 sm:px-8 md:px-16">
       <div className="flex flex-col gap-6">
-        <div className="flex flex-wrap justify-between gap-4">
-          <div className="flex flex-col gap-1">
-            <h2 className="text-2xl font-bold tracking-tight">Lists</h2>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Explore featured and curated lists of tools created by the
-              community.
-            </p>
-          </div>
+        <PageHeader
+          description="Explore featured and curated lists of tools created by the Grepedia community."
+          title="Lists"
+        >
           <Button asChild>
             <Link to="/lists/new">
               <PlusIcon />
               Create List
             </Link>
           </Button>
-        </div>
+        </PageHeader>
         <QueryErrorResetBoundary>
           {({ reset }) => (
             <ErrorBoundary

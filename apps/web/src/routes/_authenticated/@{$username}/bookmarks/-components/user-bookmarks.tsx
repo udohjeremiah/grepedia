@@ -131,7 +131,7 @@ export function UserBookmarks() {
           </EmptyHeader>
           <EmptyContent className="flex-row flex-wrap justify-center gap-2">
             <Button asChild>
-              <Link to="/tools/directory">Browse Tool Directory</Link>
+              <Link to="/">Browse Tool Directory</Link>
             </Button>
             <Button asChild variant="outline">
               <Link to="/">Search for Tools</Link>

@@ -1,5 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
+import { PageHeader } from "@/components/page-header";
 import { getSession } from "@/utils/get-session";
 
 import { SignInForm } from "./-components/sign-in-form";
@@ -30,8 +31,14 @@ export const Route = createFileRoute("/_auth/signin/")({
 
 function RouteComponent() {
   return (
-    <main className="w-full max-w-sm">
-      <SignInForm />
-    </main>
+    <>
+      <PageHeader
+        description="Sign in to Grepedia to manage your profile, tools, bookmarks, and account settings."
+        title="Sign In"
+      />
+      <main className="w-full max-w-sm">
+        <SignInForm />
+      </main>
+    </>
   );
 }

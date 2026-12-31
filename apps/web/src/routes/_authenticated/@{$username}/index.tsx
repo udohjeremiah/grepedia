@@ -21,22 +21,20 @@ export const Route = createFileRoute("/_authenticated/@{$username}/")({
 
 function RouteComponent() {
   return (
-    <main className="flex p-4 sm:px-8 md:px-0 md:py-6">
-      <QueryErrorResetBoundary>
-        {({ reset }) => (
-          <ErrorBoundary
-            FallbackComponent={({ resetErrorBoundary }) => (
-              <ErrorFallback
-                description="Something unexpected happened, so we couldn't load your profile. Click the button below to try again."
-                onRetry={resetErrorBoundary}
-              />
-            )}
-            onReset={reset}
-          >
-            <UserProfile />
-          </ErrorBoundary>
-        )}
-      </QueryErrorResetBoundary>
-    </main>
+    <QueryErrorResetBoundary>
+      {({ reset }) => (
+        <ErrorBoundary
+          FallbackComponent={({ resetErrorBoundary }) => (
+            <ErrorFallback
+              description="Something unexpected happened, so we couldn't load your profile. Click the button below to try again."
+              onRetry={resetErrorBoundary}
+            />
+          )}
+          onReset={reset}
+        >
+          <UserProfile />
+        </ErrorBoundary>
+      )}
+    </QueryErrorResetBoundary>
   );
 }

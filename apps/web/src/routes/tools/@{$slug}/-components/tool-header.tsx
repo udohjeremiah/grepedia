@@ -16,7 +16,6 @@ import { cn } from "@workspace/ui/lib/cn";
 import {
   BookmarkIcon,
   CheckIcon,
-  ExternalLinkIcon,
   FlagIcon,
   Share2Icon,
   ThumbsDownIcon,
@@ -24,6 +23,9 @@ import {
 } from "lucide-react";
 
 import { BadgeIcon } from "@/components/badge-icon";
+import { GitHubLink } from "@/components/github-link";
+import { UserProfile } from "@/components/user-profile";
+import { categoryVariants } from "@/constants/category";
 import { auth } from "@/hooks/auth";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { getInitials } from "@/utils/get-initials";
@@ -129,26 +131,26 @@ export function ToolHeader() {
   const hasUpvoted = tool.relations.upvoted;
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex items-start justify-between gap-4 max-lg:flex-col">
-        <div className="flex gap-4">
+    <header className="flex flex-col gap-6">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-center">
+        <div className="flex min-w-0 flex-1 items-start gap-4">
           <Link params={{ slug }} to="/tools/@{$slug}">
-            <Avatar className="size-15 after:border-none">
+            <Avatar className="size-20 shrink-0 rounded-[22%] after:border-none sm:size-24">
               <AvatarImage
                 alt={tool.name}
-                className="rounded-none"
+                className="rounded-[22%]"
                 src={`https://www.google.com/s2/favicons?domain=${tool.officialUrl}&sz=128`}
               />
-              <AvatarFallback className="rounded-none text-base">
+              <AvatarFallback className="rounded-[22%] text-2xl">
                 {getInitials(tool.name)}
               </AvatarFallback>
             </Avatar>
           </Link>
-          <div className="flex flex-col gap-1">
-            <div className="flex flex-wrap items-center gap-1">
-              <h2 className="text-2xl font-bold tracking-tight text-balance">
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">
                 {tool.name}
-              </h2>
+              </h1>
               {tool.status === "published" ? (
                 <Tooltip>
                   <TooltipTrigger>
@@ -166,9 +168,22 @@ export function ToolHeader() {
             <p className="text-sm leading-relaxed text-muted-foreground">
               {tool.shortDescription}
             </p>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {tool.categories.map((category, index) => (
+                <Badge key={category} variant={categoryVariants[index]}>
+                  {category}
+                </Badge>
+              ))}
+            </div>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-4">
+          <UserProfile />
+          <GitHubLink />
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-4 border px-4 py-3">
+        <div className="flex items-center gap-1">
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
@@ -204,15 +219,8 @@ export function ToolHeader() {
               {copied ? "Link copied!" : "Copy link"}
             </TooltipContent>
           </Tooltip>
-          <Button asChild className="gap-2" size="sm">
-            <a href={tool.officialUrl} rel="noreferrer" target="_blank">
-              <ExternalLinkIcon className="size-3.5" />
-              Visit Site
-            </a>
-          </Button>
         </div>
-      </div>
-      <div className="flex flex-wrap items-center gap-4 border px-4 py-3">
+        <Separator orientation="vertical" />
         <div className="flex items-center gap-1">
           <Button
             className={cn(
@@ -278,6 +286,6 @@ export function ToolHeader() {
           </Button>
         </div>
       </div>
-    </div>
+    </header>
   );
 }

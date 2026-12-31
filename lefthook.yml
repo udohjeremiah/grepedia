@@ -1,0 +1,55 @@
+pre-commit:
+  jobs:
+    - name: prettier
+      run: pnpm exec prettier --ignore-unknown --write {staged_files}
+      glob: "*"
+      stage_fixed: true
+    - name: eslint (api)
+      root: "apps/api/"
+      run: pnpm exec eslint --fix {staged_files}
+      glob: "*.{js,mjs,cjs,ts,tsx,jsx}"
+      stage_fixed: true
+    - name: eslint (web)
+      root: "apps/web/"
+      run: pnpm exec eslint --fix {staged_files}
+      glob: "*.{js,mjs,cjs,ts,tsx,jsx}"
+      stage_fixed: true
+    - name: eslint (shared)
+      root: "packages/shared/"
+      run: pnpm exec eslint --fix {staged_files}
+      glob: "*.{js,mjs,cjs,ts,tsx,jsx}"
+      stage_fixed: true
+    - name: eslint (ui)
+      root: "packages/ui/"
+      run: pnpm exec eslint --fix {staged_files}
+      glob: "*.{js,mjs,cjs,ts,tsx,jsx}"
+      stage_fixed: true
+    - name: eslint (transactional)
+      root: "packages/transactional/"
+      run: pnpm exec eslint --fix {staged_files}
+      glob: "*.{js,mjs,cjs,ts,tsx,jsx}"
+      stage_fixed: true
+
+prepare-commit-msg:
+  jobs:
+    - name: commitizen
+      run: pnpm exec cz --hook
+      interactive: true
+      env:
+        LEFTHOOK: "0"
+
+commit-msg:
+  jobs:
+    - name: lint commit message
+      run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  jobs:
+    - name: format
+      run: pnpm format
+    - name: lint
+      run: pnpm lint
+    - name: typecheck
+      run: pnpm typecheck
+    - name: build
+      run: pnpm build

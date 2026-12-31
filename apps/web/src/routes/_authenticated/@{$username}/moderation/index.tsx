@@ -29,19 +29,9 @@ export const Route = createFileRoute(
 
 function RouteComponent() {
   return (
-    <main className="flex p-4 sm:px-8 md:px-0 md:py-6">
-      <div className="flex flex-1 flex-col gap-6 border p-6">
-        <div className="flex flex-col gap-1">
-          <h3 className="font-semibold">Moderation</h3>
-          <p className="text-sm text-muted-foreground">
-            Appeals and moderation requests start on GitHub. Moderators can
-            review users and tools here by selecting a target and fetching by
-            identifier.
-          </p>
-        </div>
-        <Separator />
-        <Moderation />
-      </div>
-    </main>
+    <div className="flex flex-1 flex-col gap-6 border p-6">
+      <Separator />
+      <Moderation />
+    </div>
   );
 }
